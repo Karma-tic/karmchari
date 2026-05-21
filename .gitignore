@@ -1,0 +1,11 @@
+node_modules
+.env
+.DS_Store
+dist
+coverage
+server/uploads
+server/.mysql-data
+server/.mysql84-data
+server/.mysql96-data
+server/.mysql-run
+npm-debug.log*
