@@ -1,6 +1,16 @@
 # Karmchari
 
-Karmchari is a role-based project, task, employee, expense, approval, and notification portal built with React, Node.js, and SQL databases.
+Karmchari brings project tasks, expense receipts and approvals into one workspace. An employee can attach a bill to an expense, a manager can approve or reject it, and an administrator can control team access.
+
+![Karmchari manager dashboard showing task priorities, pending expenses and recent approvals](docs/previews/overview.png)
+
+*Manager dashboard rendered locally with fictional projects, people and expenses.*
+
+## Follow an expense through the code
+
+1. The [React interface](client/src/App.jsx) collects the expense details and optional receipt.
+2. The [expense routes](server/src/routes/expenseRoutes.js) connect submissions and review requests to the backend.
+3. The [expense controller](server/src/controllers/expenseController.js) handles the decision and the [expense model](server/src/models/expense.js) defines the stored record.
 
 ## Stack
 
