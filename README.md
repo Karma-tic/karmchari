@@ -1,5 +1,7 @@
 # Karmchari
 
+[![CI](https://github.com/Karma-tic/karmchari/actions/workflows/ci.yml/badge.svg)](https://github.com/Karma-tic/karmchari/actions/workflows/ci.yml)
+
 Karmchari brings project tasks, expense receipts and approvals into one workspace. An employee can attach a bill to an expense, a manager can approve or reject it, and an administrator can control team access.
 
 ![Karmchari manager dashboard showing task priorities, pending expenses and recent approvals](docs/previews/overview.png)
@@ -7,6 +9,14 @@ Karmchari brings project tasks, expense receipts and approvals into one workspac
 *Manager dashboard rendered locally with fictional projects, people and expenses.*
 
 ## Follow an expense through the code
+
+```mermaid
+flowchart LR
+    U["Employee (React + Vite)"] -->|Submit expense + receipt| API["Express API + Zod"]
+    API -->|JWT HttpOnly + RBAC| DB[("MySQL / MS SQL (Sequelize)")]
+    M["Manager"] -->|Approve / Reject| API
+    A["Admin"] -->|Manage Users & Roles| API
+```
 
 1. The [React interface](client/src/App.jsx) collects the expense details and optional receipt.
 2. The [expense routes](server/src/routes/expenseRoutes.js) connect submissions and review requests to the backend.
